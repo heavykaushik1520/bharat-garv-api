@@ -20,8 +20,13 @@ function readMailConfig() {
     fromEmail: process.env.MAIL_FROM_EMAIL || process.env.SMTP_USER || 'test@kalakary.com',
     adminNotifyEmail:
       process.env.ADMIN_NOTIFY_EMAIL || process.env.SMTP_USER || 'test@kalakary.com',
+    /** Contact form inbox (falls back to ADMIN_NOTIFY_EMAIL). */
+    contactNotifyEmail:
+      process.env.CONTACT_NOTIFY_EMAIL ||
+      process.env.ADMIN_NOTIFY_EMAIL ||
+      'info@bharatgarv.com',
     appPublicUrl: String(
-      process.env.APP_PUBLIC_URL || 'http://localhost:5173/bharat-garv'
+      process.env.APP_PUBLIC_URL || 'http://localhost:5173'
     ).replace(/\/+$/, ''),
     resetExpiresMinutes: Math.min(
       240,

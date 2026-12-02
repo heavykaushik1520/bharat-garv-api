@@ -72,10 +72,10 @@ function buildContactAdminEmail(payload) {
 }
 
 /**
- * Send contact-form message to ADMIN_NOTIFY_EMAIL via the shared SMTP transporter.
+ * Send contact-form message to CONTACT_NOTIFY_EMAIL / ADMIN_NOTIFY_EMAIL.
  */
 export async function sendContactFormToAdmin(payload) {
-  const adminEmail = String(mailConfig.adminNotifyEmail || '')
+  const adminEmail = String(mailConfig.contactNotifyEmail || mailConfig.adminNotifyEmail || '')
     .trim()
     .toLowerCase();
 
